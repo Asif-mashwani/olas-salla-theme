@@ -17,21 +17,18 @@ import { HeaderNav } from './HeaderNav';
 import { HeaderTopnav } from './HeaderTopnav';
 import { PageAdvertisements } from './PageAdvertisements';
 
-/** Opens the Salla search modal (the `<SallaSearch />` at the end of the header). */
 const openSearch = () => window.salla?.event?.dispatch('search::open');
-
 const openScopes = () => window.salla?.event?.dispatch('scopes::open');
+const openLocalization = () => window.salla?.event?.dispatch('localization::open');
 
-// What the component will render: <salla-social> skips WhatsApp.
 const hasSocialLinks = (social?: object) =>
   Object.entries(social ?? {}).some(([key, value]) => Boolean(value) && key !== 'whatsapp');
 
-/** Search trigger — opens the Salla search modal via the `search::open` event. */
 function SearchButton({ label }: { label: string }) {
   return (
     <button
       type="button"
-      className="header-action site-header__search"
+      className="header-action site-header__search text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
       aria-label={label}
       onClick={openSearch}
     >
@@ -40,14 +37,12 @@ function SearchButton({ label }: { label: string }) {
   );
 }
 
-/** Branch / scope trigger — opens `<SallaScopes>` (mounted in `ThemeLayout`) via the
- * `scopes::open` event. Icon-only; the current scope name is the accessible label. */
 function ScopeButton({ label }: { label: string }) {
   return (
     <button
       type="button"
       data-testid="store-header-scope-btn"
-      className="header-action site-header__scope"
+      className="header-action site-header__scope text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
       aria-label={label}
       aria-haspopup="dialog"
       title={label}
@@ -58,28 +53,23 @@ function ScopeButton({ label }: { label: string }) {
   );
 }
 
-/** Store name, description and social links, under the main bar. The store's
- *  phone and email are in the footer, under its description. */
 function HeaderIntro({ isHomePage }: { isHomePage: boolean }) {
   const { store } = useTwilight();
-  // The page's `<h1>` on home. `isHomePage` is the route match, which the server
-  // and the client agree on (unlike `useIsHome()`, e.g. on a 404), so the `<h1>`
-  // is in the SSR HTML without a hydration mismatch.
   const Title = isHomePage ? 'h1' : 'p';
   const hasSocial = hasSocialLinks(store?.social);
 
   return (
-    <div className="site-header__intro">
+    <div className="site-header__intro bg-[#F2F1EE] text-[#0E0E10] border-b border-[#B7ADA1]/30">
       <div className="container site-header__intro-inner">
-        <Title className="site-header__intro-title">{store?.name}</Title>
+        <Title className="site-header__intro-title font-serif tracking-wider text-[#0E0E10]">
+          {store?.name}
+        </Title>
         {store?.description && (
           <div
-            className="site-header__intro-text"
-            // Merchant-authored HTML, mirrors the Twig theme's `store.description|raw`.
+            className="site-header__intro-text text-[#28282E]/80"
             dangerouslySetInnerHTML={{ __html: store.description }}
           />
         )}
-        {/* The slot reserves the loaded row's space in the SSR HTML (header.scss). */}
         <div className={`site-header__social-slot${hasSocial ? ' has-links' : ''}`}>
           <SallaSocial className="site-header__social" />
         </div>
@@ -88,27 +78,6 @@ function HeaderIntro({ isHomePage }: { isHomePage: boolean }) {
   );
 }
 
-/**
- * Rebuilt storefront header — swapped in via `<TwilightProvider layout={ThemeLayout}>`.
- *
- * Two layouts, chosen by the `header_layout` theme setting:
- *  - **lite** (default): centered logo, a menu button that opens the slide-in
- *    drawer, action icons, then a store-name / description / social row.
- *  - **default**: a `lg+` top bar ({@link HeaderTopnav}) with the footer menu +
- *    language / branch / currency switchers, then a row of logo · horizontal
- *    mega-menu (`HeaderMainMenu`) · action icons. Below `lg` it collapses to the
- *    same mobile bar as lite (burger + drawer + icons).
- *
- * The menu opens a slide-in drawer at every breakpoint ({@link HeaderNav}); the
- * search icon opens the Salla search modal through the `search::open` event
- * (the `<SallaSearch />` instance mounted at the end of this header). Styling
- * lives in `styles/04-components/header.scss`. The `header:start` / `header:end`
- * hook slots are kept for installed apps.
- *
- * The drawer's open state can be lifted: pass `navOpen` + `onNavOpenChange` and
- * the header renders controlled (ThemeLayout does this so the mobile bottom bar
- * shares the same drawer). Left unset, the header owns the state itself.
- */
 interface HeaderProps {
   navOpen?: boolean;
   onNavOpenChange?: (open: boolean) => void;
@@ -116,7 +85,8 @@ interface HeaderProps {
 
 export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = {}) {
   const { store, theme } = useTwilight();
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const isAr = locale === 'ar';
   const isDefaultLayout = theme?.settings?.header_layout === 'default';
   const stickyEnabled = theme?.settings?.header_is_sticky !== false;
   const navHasContent = useNavHasContent();
@@ -127,23 +97,14 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     onNavOpenChange?.(open);
   };
   const [scrolled, setScrolled] = useState(false);
-  // Route match, not the `body` route class (`ROUTE_CLASS_MAP`, set from a
-  // client effect) — during a pending client-side navigation *into* the
-  // product page the body class can still read the *previous* route for a
-  // moment (e.g. `.index`), leaving the mobile header visible until the
-  // navigation settles. This is correct from the first tick of the
-  // transition, matching `MobilePageTitleBar`'s product-page check.
+
   const isProductPage = useRouterState({
     select: (state) => state.matches.some((match) => match.routeId === PRODUCT_ROUTE_ID),
   });
-  // Same for home: `body.index` only exists after hydration, so the SSR home
-  // page painted with the mobile header collapsed and then grew (CLS 0.38).
   const isHomePage = useRouterState({
     select: (state) => state.matches.some((match) => match.routeId === HOME_ROUTE_ID),
   });
-  // Store name, description, social and contacts under the logo: lite layout only,
-  // when `header_show_store_info` is explicitly on (missing counts as off), and
-  // on the home page alone unless `header_store_info_home_only` is turned off.
+
   const introSettings = theme?.settings as
     | { header_show_store_info?: boolean; header_store_info_home_only?: boolean }
     | undefined;
@@ -152,21 +113,10 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     introSettings?.header_show_store_info === true &&
     (introSettings?.header_store_info_home_only === false || isHomePage);
   const BrandName = isHomePage && !showIntro ? 'h1' : 'span';
-  // Marker in the flow, right where the main bar sits. The bar pins once this
-  // scrolls out the top of the viewport (see below).
+
   const stickySentinelRef = useRef<HTMLDivElement>(null);
-  // Inside the Salla app the pinned bar sits below the status bar, so it must
-  // pin when the sentinel reaches that line, not the screen's top edge.
   const safeTop = useAppSafeAreaTop();
 
-  // Pin the main bar on scroll.
-  //  - lite: near-immediately, once the page moves off the top;
-  //  - default: only once the whole stack above the bar (ad + top bar) has
-  //    scrolled away and the bar itself reaches the viewport edge. An
-  //    IntersectionObserver on a zero-height sentinel does this without the
-  //    boundary flicker a scrollY threshold would have (the sentinel keeps its
-  //    place when the bar goes `position: fixed`, since `__bar-outer` reserves
-  //    the height).
   useEffect(() => {
     if (!stickyEnabled) {
       setScrolled(false);
@@ -196,20 +146,23 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     <header
       className={`site-header site-header--${isDefaultLayout ? 'default' : 'lite'}${
         isProductPage ? ' site-header--product' : ''
-      }${isHomePage ? ' site-header--home' : ''}`}
+      }${isHomePage ? ' site-header--home' : ''} bg-[#F2F1EE] text-[#0E0E10]`}
       suppressHydrationWarning
     >
-      {/* The status bar's height inside the Salla app; nothing in a browser (header.scss). */}
-      <div className="site-header__safe-area" aria-hidden="true" />
+      <div className="site-header__safe-area bg-[#87ADA1]" aria-hidden="true" />
       <HookSlot name="header:start" />
+
+      {/* OLAS Sky-Slate Brand Announcement Strip */}
+      <div className="bg-[#87ADA1] text-[#0E0E10] text-[11px] uppercase tracking-[0.22em] py-2 px-4 text-center font-medium">
+        {isAr
+          ? 'أولاس — انسيابية الطبيعة · شحن سريع لجميع مناطق المملكة'
+          : 'OLAS — Move Like Nature · Fast Delivery Across Saudi Arabia'}
+      </div>
 
       <div className="site-header__ad">
         <PageAdvertisements />
       </div>
 
-      {/* "Delivering to …" tag (bullet delivery). Phones get it above the bars; on
-          desktop it sits in the top nav (default layout) or its own slim row (lite).
-          The element renders nothing when the store / market has no bullet delivery. */}
       <div className="site-header__bullet lg:hidden">
         <salla-bullet-delivery-tag data-testid="store-header-bullet-delivery-mobile" />
       </div>
@@ -228,52 +181,67 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       )}
 
       <div className="site-header__bar-outer">
-        <div className={`site-header__bar${scrolled ? ' is-scrolled' : ''}`}>
+        <div
+          className={`site-header__bar bg-[#F2F1EE]/95 backdrop-blur-md border-b border-[#B7ADA1]/40 transition-shadow${
+            scrolled ? ' is-scrolled shadow-sm' : ''
+          }`}
+        >
           <div className="container site-header__bar-inner">
-            {/* The cell stays when the button goes, so the logo keeps its place. */}
             <div className="site-header__nav-toggle">
               {navHasContent && (
                 <button
                   type="button"
-                  className="header-action"
+                  className="header-action text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
                   aria-label={t('blocks.header.main_menu', 'Menu')}
                   aria-expanded={navOpen}
                   onClick={() => setNavOpen(true)}
                 >
-                  {/* CSS burger — staggered bars that even out on hover/focus
-                      (styles: header.scss `.site-header__burger`). */}
                   <span className="site-header__burger" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
+                    <span className="bg-[#0E0E10]" />
+                    <span className="bg-[#0E0E10]" />
+                    <span className="bg-[#0E0E10]" />
                   </span>
                 </button>
               )}
             </div>
 
-            <a className="site-header__brand" href={store?.url || '/'}>
-              <Image
-                src={store?.logo}
-                alt=""
-                priority
-                width={140}
-                height={48}
-              />
-              {/* With no intro row, the home page's only `<h1>` is the store name here,
-                  as in the engine Header. */}
-              <BrandName className="sr-only">{store?.name || 'Store'}</BrandName>
+            <a className="site-header__brand text-[#0E0E10] hover:text-[#0E0E10]" href={store?.url || '/'}>
+              {store?.logo ? (
+                <Image src={store.logo} alt={store?.name || 'OLAS'} priority width={140} height={48} />
+              ) : (
+                <span className="font-serif text-2xl sm:text-3xl tracking-[0.28em] font-normal text-[#0E0E10]">
+                  OLAS
+                </span>
+              )}
+              <BrandName className="sr-only">{store?.name || 'OLAS'}</BrandName>
             </a>
 
             {isDefaultLayout && (
               <nav
-                className="site-header__mainmenu"
+                className="site-header__mainmenu text-[#0E0E10]"
                 aria-label={t('blocks.header.main_menu', 'Menu')}
               >
                 <HeaderMainMenu />
               </nav>
             )}
 
-            <div className="site-header__actions">
+            <div className="site-header__actions flex items-center gap-2 sm:gap-3 text-[#0E0E10]">
+              {/* Bilingual AR / EN Switcher */}
+              <button
+                type="button"
+                onClick={openLocalization}
+                aria-label="Switch Language"
+                className="header-action px-2 text-[11px] uppercase tracking-[0.18em] font-medium text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
+              >
+                <span className={isAr ? 'font-bold underline underline-offset-4' : 'text-[#7A736D]'}>
+                  AR
+                </span>
+                <span className="mx-1 text-[#B7ADA1]">/</span>
+                <span className={!isAr ? 'font-bold underline underline-offset-4' : 'text-[#7A736D]'}>
+                  EN
+                </span>
+              </button>
+
               <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action" />
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />

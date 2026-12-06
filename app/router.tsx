@@ -17,6 +17,7 @@ import {
   FixedProducts,
   LatestProducts,
   MainLinks,
+  OlasHero,
   PhotosSlider,
   ProductsSlider,
   SliderProductsWithHeader,
@@ -77,6 +78,7 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  'olas-hero': OlasHero,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles

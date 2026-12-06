@@ -1,0 +1,21 @@
+{
+  "enabled": true,
+  "settings": {},
+  "layout": [
+    {
+      "id": "b-7190c09d6ef8",
+      "path": "olas-hero",
+      "fields": {
+        "badge_ar": "إصدار محدود",
+        "badge_en": "Limited Edition",
+        "title_ar": "انسيابية الطبيعة، صُممت لحركتكِ.",
+        "title_en": "MOVE LIKE NATURE, CRAFTED FOR POISE.",
+        "subtitle_ar": "ملابس رياضية ويومية فاخرة بقصّات انسيابية وأقمشة ناعمة تمنحكِ الثقة والراحة المطلقة في كل لحظة.",
+        "subtitle_en": "Architectural luxury activewear and everyday essentials cut from sculpting, breathable fabrics for effortless movement.",
+        "primary_cta_url": "/products",
+        "hero_image": "",
+        "secondary_image": ""
+      }
+    }
+  ]
+}

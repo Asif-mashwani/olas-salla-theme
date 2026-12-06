@@ -3,6 +3,52 @@
 @import "tailwindcss/utilities";
 @import "./app.scss";
 
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --olas-beige: #F2F1EE;
+  --olas-sand: #EAE6DF;
+  --olas-taupe: #B7ADA1;
+  --olas-muted: #7A736D;
+  --olas-sky: #87ADA1;
+  --olas-sky-deep: #6F968A;
+  --olas-black: #0E0E10;
+  --olas-charcoal: #28282E;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--olas-beige) !important;
+  color: var(--olas-black) !important;
+  font-family: 'Inter', 'Cairo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', 'Cairo', serif;
+}
+
+/* Eliminate default browser/theme blue or pink link hover states */
+a {
+  text-decoration: none;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+::selection {
+  background-color: var(--olas-sky);
+  color: var(--olas-black);
+}
+
+
+
+
+
 /* RTL-specific font */
 [dir="rtl"] {
   --font-main: var(--font-ar);

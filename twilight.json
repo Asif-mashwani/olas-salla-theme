@@ -477,6 +477,70 @@
     }
   ],
   "components": [
+{
+  "name": "OLAS Editorial Hero",
+  "path": "home.olas-hero",
+  "icon": "sicon-image",
+  "fields": [
+    {
+      "id": "hero_image",
+      "label": "Main Campaign Image (3:4 Portrait)",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "secondary_image",
+      "label": "Floating Lookbook Thumbnail",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "badge_ar",
+      "label": "Badge Text (AR)",
+      "type": "string",
+      "value": "إصدار محدود"
+    },
+    {
+      "id": "badge_en",
+      "label": "Badge Text (EN)",
+      "type": "string",
+      "value": "Limited Edition"
+    },
+    {
+      "id": "title_ar",
+      "label": "Main Headline (AR)",
+      "type": "string",
+      "value": "انسيابية الطبيعة، صُممت لحركتكِ."
+    },
+    {
+      "id": "title_en",
+      "label": "Main Headline (EN)",
+      "type": "string",
+      "value": "MOVE LIKE NATURE, CRAFTED FOR POISE."
+    },
+    {
+      "id": "subtitle_ar",
+      "label": "Subtitle (AR)",
+      "type": "string",
+      "format": "textarea",
+      "value": "ملابس رياضية ويومية فاخرة بقصّات انسيابية وأقمشة ناعمة تمنحكِ الثقة والراحة المطلقة في كل لحظة."
+    },
+    {
+      "id": "subtitle_en",
+      "label": "Subtitle (EN)",
+      "type": "string",
+      "format": "textarea",
+      "value": "Architectural luxury activewear and everyday essentials cut from sculpting, breathable fabrics for effortless movement."
+    },
+    {
+      "id": "primary_cta_url",
+      "label": "Primary Button Link",
+      "type": "string",
+      "value": "/products"
+    }
+  ]
+},
+    
     {
       "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
       "title": {
@@ -2233,15 +2297,35 @@
           "maxLength": 200
         },
         {
-          "type": "string",
-          "icon": "sicon-color-palette",
-          "label": "لون الخلفية",
-          "id": "background_color",
-          "format": "color",
-          "required": false,
-          "value": "#f9fafb",
-          "description": "لون خلفية العنصر خلف المقالات. اللون الرمادي الفاتح هو الافتراضي."
-        },
+  "type": "string",
+  "icon": "sicon-color-palette",
+  "label": "لون الخلفية الأساسي (بيج)",
+  "id": "background_color",
+  "format": "color",
+  "required": false,
+  "value": "#F2F1EE",
+  "description": "لون خلفية المتجر الأساسية (Alabaster Beige)."
+},
+{
+  "type": "string",
+  "icon": "sicon-color-palette",
+  "label": "اللون الأساسي للعلامة (أسود)",
+  "id": "primary_color",
+  "format": "color",
+  "required": false,
+  "value": "#0E0E10",
+  "description": "اللون الأساسي للأزرار والنصوص والفوتر (Matte Onyx Black)."
+},
+{
+  "type": "string",
+  "icon": "sicon-color-palette",
+  "label": "اللون الثانوي للعلامة (سماوي)",
+  "id": "accent_color",
+  "format": "color",
+  "required": false,
+  "value": "#87ADA1",
+  "description": "اللون الثانوي السماوي المعتمد لهوية OLAS."
+},
         {
           "type": "items",
           "icon": "sicon-journal-pencil",

@@ -1,3 +1,4 @@
+export { OlasHero } from './OlasHero';
 export { Brands } from './Brands';
 export { CustomTestimonials } from './CustomTestimonials';
 export { EnhancedSlider } from './EnhancedSlider';

@@ -1,419 +1,277 @@
-import { Suspense, useState } from 'react';
-import { SallaAppsIcons } from '@salla.sa/twilight-components-react/apps-icons';
-import { SallaContacts } from '@salla.sa/twilight-components-react/contacts';
-import { SallaSocial } from '@salla.sa/twilight-components-react/social';
-import { SallaMenu } from '@salla.sa/twilight-components-react/menu';
-import { SallaTrustBadges } from '@salla.sa/twilight-components-react/trust-badges';
-import { SallaPayments } from '@salla.sa/twilight-components-react/payments';
-import { useQuery } from '@tanstack/react-query';
-import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
+import { useState } from 'react';
+import { useTwilight } from '@salla.sa/twilight-theme-engine';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
-import { HookSlot, useIsClient } from '@salla.sa/twilight-theme-engine/hooks';
-import { Link, Image } from '@salla.sa/twilight-theme-engine/common';
-import { ImageModal } from '@salla.sa/twilight-theme-engine/modal';
-import { MadeWithSalla } from '@salla.sa/twilight-theme-engine/layout';
-import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 
-/** Salla's value-added-tax badge icon (70×70, CDN-resized) — a platform
- *  asset shared by every store, not specific to any one theme. */
-const TAX_ICON_URL =
-  'https://cdn.salla.network/cdn-cgi/image/fit=scale-down,width=70,height=70,onerror=redirect,format=auto/images/tax.png?v=2.0.5';
-
-/**
- * The store's value-added-tax registration: the tax number, plus the certificate as
- * the tax icon that opens the certificate image full size in a modal. Nothing shows
- * when the store has no tax number.
- */
-function FooterTax({ dark }: { dark: boolean }) {
+export function Footer() {
   const { store } = useTwilight();
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const number = store.settings?.tax?.number;
-  const certificate = store.settings?.tax?.certificate;
-  if (!number) return null;
-
-  return (
-    <div
-      data-testid="store-footer-tax"
-      className="store-footer__tax flex items-end gap-2 rtl:space-x-reverse"
-    >
-      {certificate && (
-        <>
-          <button
-            type="button"
-            data-testid="store-footer-tax-certificate"
-            className="store-footer__tax-cert shrink-0"
-            aria-label={t('common.elements.tax_certificate', 'Tax Certificate')}
-            aria-haspopup="dialog"
-            onClick={() => setOpen(true)}
-          >
-            <img
-              src={TAX_ICON_URL}
-              alt={t('common.elements.tax_certificate', 'Tax Certificate')}
-              width={40}
-              height={50}
-              loading="lazy"
-              decoding="async"
-              className="w-10 rounded-sm transition-opacity hover:opacity-80"
-            />
-          </button>
-          {/* Its own boundary: the modal's code loads lazily, and the footer must not wait for it
-              to hydrate (see `ThemeLayout`). */}
-          <Suspense fallback={null}>
-            <ImageModal
-              isOpen={open}
-              onClose={() => setOpen(false)}
-              src={certificate}
-              alt={t('common.elements.tax_certificate', 'Tax Certificate')}
-              title={t('common.elements.tax_certificate', 'Tax Certificate')}
-            />
-          </Suspense>
-        </>
-      )}
-      <div>
-        <p className={`mb-1 text-sm opacity-70 ${dark ? 'text-white' : ''}`}>
-          {t('common.elements.tax_number', 'Tax Number')}
-        </p>
-        <b className="text-sm">{number}</b>
-      </div>
-    </div>
-  );
-}
-
-/** Saudi Business Center (SBC) logo, CDN-versioned like the tax icon -- also a
- *  platform asset, not theme-specific. */
-const SBC_ICON_URL = 'https://cdn.salla.network/images/sbc.png?v=2.0.5';
-
-/**
- * The store's Saudi Business Center certificate: a "Trusted by Business Platform" badge that
- * opens the certificate's page on the SBC site so visitors can verify the merchant. Nothing
- * shows when the store has no certificate.
- */
-function FooterSbc({ dark }: { dark: boolean }) {
-  const { store } = useTwilight();
-  const { t } = useTranslation();
-  const id = store.settings?.certificate?.id;
-  if (!id) return null;
-
-  return (
-    <a
-      href={`https://eauthenticate.saudibusiness.gov.sa/certificate-details/${encodeURIComponent(id)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-testid="store-footer-sbc"
-      className="store-footer__sbc flex items-center gap-2.5 transition-opacity hover:opacity-75"
-    >
-      <img
-        src={SBC_ICON_URL}
-        alt={`SBC ${id}`}
-        width={56}
-        height={40}
-        loading="lazy"
-        decoding="async"
-        className="h-10 w-14 rounded-sm"
-      />
-      <div>
-        <p className={`text-xs opacity-70 ${dark ? 'text-white' : ''}`}>
-          {t('blocks.footer.sbc_trusted_by', 'Trusted by')}
-        </p>
-        <b className="text-sm">{t('blocks.footer.sbc_platform', 'Business Platform')}</b>
-      </div>
-    </a>
-  );
-}
-
-/** Trust badges, the tax registration and the SBC badge, side by side (wrapping on narrow columns). */
-function FooterTrust({ dark, centered }: { dark: boolean; centered: boolean }) {
-  return (
-    <div
-      data-testid="store-footer-trust"
-      className={`store-footer__trust flex flex-wrap items-end gap-x-6 gap-y-3${centered ? ' justify-center' : ''}`}
-    >
-      <FooterTax dark={dark} />
-      <FooterSbc dark={dark} />
-      <SallaTrustBadges {...(dark ? { dark: true } : {})} />
-    </div>
-  );
-}
-
-/**
- * The footer's own menu of ("important") links -- skipped entirely when
- * `inSheet`, for a theme that opens it from somewhere else of its own (a
- * mobile account sheet, a dedicated links screen, …) instead; showing it
- * again down here would just be a redundant second copy. `heading` wraps it
- * in the grid layout's own `.store-footer__links` column; the centered
- * layout's inline row has none. Nothing shows once the footer menu comes back
- * empty.
- */
-function FooterLinksMenu({
-  inSheet,
-  className,
-  heading,
-  dark,
-}: {
-  inSheet: boolean;
-  className: string;
-  heading?: string;
-  dark: boolean;
-}) {
   const { locale } = useTranslation();
-  // Loaded and empty: no column, so no heading over nothing. Shown while loading.
-  const { data: items, isSuccess } = useQuery({
-    queryKey: ['menus', 'footer', locale],
-    queryFn: () => menu.footer(),
-    staleTime: 5 * 60 * 1000,
-    enabled: !inSheet,
-  });
-  if (inSheet || (isSuccess && !items?.length)) return null;
+  const isAr = locale === 'ar';
 
-  const links = <SallaMenu source="footer" className={className} suppressHydrationWarning />;
-  if (!heading) return links;
+  const [waOpen, setWaOpen] = useState(false);
+  const [waMessage, setWaMessage] = useState('');
 
-  return (
-    <div className="store-footer__links">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
-        {heading}
-      </h3>
-      {links}
-    </div>
-  );
-}
-
-/** App-store / Google-Play buttons. Nothing shows -- not even the wrapping
- *  div -- when the store has neither link set. */
-function FooterApps({ className }: { className: string }) {
-  const { store } = useTwilight();
-  const { t } = useTranslation();
-  // The web component fills its light DOM before React hydrates the footer, a hydration error.
-  const isClient = useIsClient();
-  if (!store.apps?.appstore && !store.apps?.googleplay) return null;
+  const handleSendWhatsApp = (customText?: string) => {
+    const text =
+      customText ||
+      waMessage.trim() ||
+      (isAr
+        ? 'مرحباً أولاس، أود الاستفسار عن المجموعة المتوفرة.'
+        : 'Hello OLAS, I would like to inquire about your collection.');
+    window.open(`https://wa.me/966505561691?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  };
 
   return (
-    <div data-testid="store-footer-apps" className={`store-footer__apps ${className}`}>
-      {isClient && (
-        <SallaAppsIcons
-          apps={store.apps}
-          appsTitle={t('blocks.footer.download_apps', 'Get our apps')}
-        />
-      )}
-    </div>
-  );
-}
+    <>
+      <footer className="bg-[#0E0E10] text-[#F2F1EE] border-t border-[#87ADA1]/30 mt-20">
+        {/* Top Brand Values Strip */}
+        <div className="border-b border-[#28282E]">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-start">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#87ADA1] font-medium">
+                {isAr ? 'تصميم سعودي' : 'Saudi Design'}
+              </p>
+              <p className="text-xs text-[#B7ADA1] mt-1 font-light">
+                {isAr ? 'مصممة بعناية في الرياض' : 'Thoughtfully crafted in Riyadh'}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#87ADA1] font-medium">
+                {isAr ? 'أقمشة مستدامة' : 'Considered Fabrics'}
+              </p>
+              <p className="text-xs text-[#B7ADA1] mt-1 font-light">
+                {isAr ? 'خامات عالية الجودة ومريحة' : 'Breathable, sculpting performance weaves'}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#87ADA1] font-medium">
+                {isAr ? 'شحن سريع' : 'Express Delivery'}
+              </p>
+              <p className="text-xs text-[#B7ADA1] mt-1 font-light">
+                {isAr ? 'توصيل لجميع مدن المملكة' : 'Across Riyadh & all Saudi regions'}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#87ADA1] font-medium">
+                {isAr ? 'دفع آمن ومرن' : 'Flexible Payments'}
+              </p>
+              <p className="text-xs text-[#B7ADA1] mt-1 font-light">
+                {isAr ? 'مدى · أبل باي · تابي · تمارا' : 'Mada · Apple Pay · Tabby · Tamara'}
+              </p>
+            </div>
+          </div>
+        </div>
 
-/** The logo link, same shape in both layouts -- only its own spacing differs. */
-function FooterLogo({ className }: { className: string }) {
-  const { store } = useTwilight();
-  return (
-    <Link
-      to="/"
-      className={`store-footer__logo inline-flex items-center m-0 transition-opacity hover:opacity-75 ${className}`}
-    >
-      <Image
-        src={store.logo}
-        alt={store.name || 'Store'}
-        width={150}
-        height={44}
-        objectFit="contain"
-        className="h-11 w-auto max-w-[180px]"
-      />
-    </Link>
-  );
-}
+        {/* Main Footer Columns */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#28282E]">
+            {/* Brand Identity Column */}
+            <div className="lg:col-span-5 space-y-5">
+              <a href="/" className="inline-flex items-center gap-3 text-[#F2F1EE] hover:text-[#F2F1EE]">
+                {store?.logo ? (
+                  <img
+                    src={store.logo}
+                    alt={store?.name || 'OLAS'}
+                    className="h-11 w-auto object-contain brightness-0 invert"
+                  />
+                ) : (
+                  <>
+                    <svg className="w-8 h-8 text-[#87ADA1]" viewBox="0 0 40 40" fill="none">
+                      <path
+                        d="M20 5C11.716 5 5 11.716 5 20c0 5.65 3.124 10.57 7.742 13.125 2.45-2.1 5.62-3.125 9.258-2.125 3.638 1 6.808-.025 9.258-2.125C33.49 26.47 35 23.41 35 20c0-8.284-6.716-15-15-15Z"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="font-serif text-3xl tracking-[0.3em] text-[#F2F1EE]">OLAS</span>
+                  </>
+                )}
+              </a>
 
-/** Merchant-authored description HTML -- mirrors the Twig theme's
- *  `store.description|raw`. Renders nothing when the store has none set. */
-function FooterDescription({ className }: { className: string }) {
-  const { store } = useTwilight();
-  if (!store.description) return null;
-  return (
-    <div
-      className={`store-footer__desc opacity-80 ${className}`}
-      dangerouslySetInnerHTML={{ __html: store.description }}
-    />
-  );
-}
+              <p className="text-xs uppercase tracking-[0.26em] text-[#87ADA1]">
+                {isAr ? 'انسيابية الطبيعة · قوة · توازن' : 'Move Like Nature · Strength · Balance'}
+              </p>
 
-/** The store's phone and email as one "Contact us: …" row under the description
- *  (`<salla-contacts>`'s compact `isHeader` layout, which shows only those two).
- *  Renders nothing when the store has neither. */
-function FooterContacts({ className }: { className: string }) {
-  const { store } = useTwilight();
-  const { t } = useTranslation();
-  // The web component fills its light DOM before React hydrates the footer, a hydration error.
-  const isClient = useIsClient();
-  if (!store.contacts?.phone && !store.contacts?.email) return null;
-  return (
-    <div className={`store-footer__contacts ${className}`}>
-      {isClient && (
-        <SallaContacts
-          contacts={store.contacts}
-          contactsTitle={t('blocks.footer.social', 'Contact us')}
-          isHeader
-        />
-      )}
-    </div>
-  );
-}
+              <p className="text-xs text-[#B7ADA1] leading-relaxed max-w-sm font-light">
+                {isAr
+                  ? 'علامة سعودية تقدم ملابس رياضية ويومية فاخرة تجمع بين البساطة العصرية والراحة المطلقة.'
+                  : 'A Saudi luxury activewear and lifestyle house blending architectural minimalism with effortless everyday movement.'}
+              </p>
 
-/** The store's contacts (WhatsApp, mobile, phone, email, Telegram) as their own
- *  labeled column, one row per channel, as in Twig Raed's footer. Renders nothing
- *  when the store has none, or in the account sheet, which lists them itself. */
-function FooterContactsColumn({ inSheet, dark }: { inSheet: boolean; dark: boolean }) {
-  const { store } = useTwilight();
-  const { t } = useTranslation();
-  // See FooterContacts: the web component would fill its light DOM before hydration.
-  const isClient = useIsClient();
-  const contacts = store.contacts;
-  const hasAny = Object.values(contacts ?? {}).some(Boolean);
-  if (inSheet || !hasAny) return null;
+              {store?.settings?.tax?.number && (
+                <p className="text-[11px] text-[#7A736D]">
+                  {isAr ? 'الرقم الضريبي: ' : 'VAT Registration: '}
+                  <span dir="ltr">{store.settings.tax.number}</span>
+                </p>
+              )}
+            </div>
 
-  return (
-    <div className="store-footer__contact-list">
-      <h3 className={`mb-3 text-lg font-bold lg:mb-5 ${dark ? 'text-white' : 'text-gray-900'}`}>
-        {t('blocks.footer.social', 'Contact us')}
-      </h3>
-      {isClient && <SallaContacts contacts={contacts} hideTitle />}
-    </div>
-  );
-}
+            {/* Shop Column */}
+            <div className="lg:col-span-2 space-y-4">
+              <h4 className="text-[11px] uppercase tracking-[0.25em] text-[#87ADA1] font-semibold">
+                {isAr ? 'التسوق' : 'Shop'}
+              </h4>
+              <ul className="space-y-3 text-xs text-[#F2F1EE]/80 font-light">
+                <li><a href="/products" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'جميع المنتجات' : 'All Collection'}</a></li>
+                <li><a href="/products" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'ملابس رياضية' : 'Activewear'}</a></li>
+                <li><a href="/products" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'ملابس مريحة' : 'Loungewear'}</a></li>
+                <li><a href="/products" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'وصل حديثاً' : 'New Arrivals'}</a></li>
+              </ul>
+            </div>
 
-/** Centered layout: logo, description, contacts, social, footer menu, trust
- *  badges and app buttons stacked as one centered column. */
-function FooterCenteredBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
-  return (
-    <div className="container mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
-      <FooterLogo className="" />
-      <FooterDescription className="" />
-      <FooterContacts className="" />
-      <SallaSocial />
+            {/* Client Care Column */}
+            <div className="lg:col-span-2 space-y-4">
+              <h4 className="text-[11px] uppercase tracking-[0.25em] text-[#87ADA1] font-semibold">
+                {isAr ? 'خدمة العملاء' : 'Client Care'}
+              </h4>
+              <ul className="space-y-3 text-xs text-[#F2F1EE]/80 font-light">
+                <li><a href="/pages/shipping-returns" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'الشحن والاستبدال' : 'Shipping & Returns'}</a></li>
+                <li><a href="/pages/size-guide" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'دليل المقاسات' : 'Size Guide'}</a></li>
+                <li><a href="/pages/privacy-policy" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</a></li>
+                <li><a href="/pages/contact" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'اتصلي بنا' : 'Contact Us'}</a></li>
+              </ul>
+            </div>
 
-      <FooterLinksMenu
-        inSheet={inSheet}
-        className="store-footer__menu store-footer__menu--inline"
-        dark={isDark}
-      />
+            {/* The House Column */}
+            <div className="lg:col-span-3 space-y-4">
+              <h4 className="text-[11px] uppercase tracking-[0.25em] text-[#87ADA1] font-semibold">
+                {isAr ? 'الدار والتواصل' : 'The House'}
+              </h4>
+              <ul className="space-y-3 text-xs text-[#F2F1EE]/80 font-light">
+                <li><a href="/pages/about-us" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'قصتنا' : 'Our Story'}</a></li>
+                <li>
+                  <a
+                    href="https://instagram.com/olas.sa"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#F2F1EE]/80 hover:text-[#87ADA1]"
+                    dir="ltr"
+                  >
+                    Instagram — @olas.sa
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+966505561691" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]" dir="ltr">
+                    +966 50 556 1691
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:hello@olas.sa" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">
+                    hello@olas.sa
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
 
-      <FooterTrust dark={isDark} centered />
+          {/* Bottom Copyright & Saudi Payment Badges */}
+          <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#B7ADA1]">
+            <p>
+              © {new Date().getFullYear()} {store?.name || 'OLAS'}.{' '}
+              {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 text-[10px] uppercase tracking-[0.2em]">
+              <span className="px-2.5 py-1 border border-[#28282E] bg-[#16161A] text-[#F2F1EE]">Mada</span>
+              <span className="px-2.5 py-1 border border-[#28282E] bg-[#16161A] text-[#F2F1EE]">Apple Pay</span>
+              <span className="px-2.5 py-1 border border-[#28282E] bg-[#16161A] text-[#F2F1EE]">Visa / MC</span>
+              <span className="px-2.5 py-1 border border-[#87ADA1]/40 bg-[#16161A] text-[#87ADA1]">Tabby</span>
+              <span className="px-2.5 py-1 border border-[#87ADA1]/40 bg-[#16161A] text-[#87ADA1]">Tamara</span>
+            </div>
+          </div>
+        </div>
+      </footer>
 
-      <FooterApps className="flex flex-col items-center gap-3" />
-    </div>
-  );
-}
+      {/* Interactive Brand-Colored WhatsApp Concierge Widget */}
+      <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
+        {waOpen && (
+          <div className="w-80 sm:w-96 bg-[#F2F1EE] text-[#0E0E10] border border-[#0E0E10]/20 shadow-2xl overflow-hidden animate-fadeIn">
+            {/* Widget Header */}
+            <div className="bg-[#0E0E10] text-[#F2F1EE] px-5 py-4 flex items-center justify-between border-b border-[#87ADA1]/40">
+              <div>
+                <p className="font-serif text-sm tracking-[0.22em]">OLAS CONCIERGE</p>
+                <p className="text-[10px] uppercase tracking-[0.18em] text-[#87ADA1] mt-0.5">
+                  {isAr ? 'خدمة العملاء المباشرة' : 'Client Services · Riyadh'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setWaOpen(false)}
+                aria-label="Close Chat"
+                className="text-[#B7ADA1] hover:text-[#87ADA1] p-1"
+              >
+                ✕
+              </button>
+            </div>
 
-/** Columns layout: brand (logo / description / social / trust), the footer menu
- *  and the store's contacts as labeled columns, and the app buttons, side by side.
- *  At `lg` they share one row: the brand two shares, each other column one. */
-function FooterColumnsBody({ inSheet, isDark }: { inSheet: boolean; isDark: boolean }) {
-  const { t } = useTranslation();
+            {/* Widget Body */}
+            <div className="p-5 space-y-4">
+              <div className="bg-[#EAE6DF] p-3.5 text-xs text-[#0E0E10] leading-relaxed border-s-2 border-[#87ADA1]">
+                {isAr
+                  ? 'أهلاً بكِ في أولاس. كيف يمكننا مساعدتكِ في اختيار المقاس أو القطعة المناسبة؟'
+                  : 'Welcome to OLAS. How may we assist you with sizing, styling, or your order today?'}
+              </div>
 
-  return (
-    <div className="container grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:gap-16">
-      <div className="store-footer__brand rtl:lg:pl-16 ltr:lg:pr-16 sm:col-span-2">
-        <FooterLogo className="mb-5" />
-        <FooterDescription className="max-w-sm leading-6 my-5" />
-        <SallaSocial className="block mb-6" />
-        <FooterTrust dark={isDark} centered={false} />
-      </div>
+              {/* Quick Inquiry Chips */}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleSendWhatsApp(
+                      isAr ? 'مرحباً، أود الاستفسار عن دليل المقاسات.' : 'Hello, I need help with sizing.'
+                    )
+                  }
+                  className="text-[10px] uppercase tracking-[0.15em] px-3 py-1.5 bg-[#EAE6DF] hover:bg-[#87ADA1] text-[#0E0E10] border border-[#B7ADA1]/50 transition-colors"
+                >
+                  {isAr ? 'دليل المقاسات' : 'Size Advice'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleSendWhatsApp(
+                      isAr ? 'مرحباً، أود الاستفسار عن حالة طلبي.' : 'Hello, I would like to track my order.'
+                    )
+                  }
+                  className="text-[10px] uppercase tracking-[0.15em] px-3 py-1.5 bg-[#EAE6DF] hover:bg-[#87ADA1] text-[#0E0E10] border border-[#B7ADA1]/50 transition-colors"
+                >
+                  {isAr ? 'تتبع الطلب' : 'Order Status'}
+                </button>
+              </div>
 
-      <FooterLinksMenu
-        inSheet={inSheet}
-        className="store-footer__menu store-footer__menu--stacked"
-        heading={t('blocks.footer.important_links', 'Important links')}
-        dark={isDark}
-      />
-
-      <FooterContactsColumn inSheet={inSheet} dark={isDark} />
-
-      <FooterApps className="" />
-    </div>
-  );
-}
-
-export interface FooterProps {
-  /**
-   * Renders as a plain `<div>` (no second `<footer>` landmark) with the
-   * `footer:start` / `footer:end` hook slots skipped -- for a theme that
-   * repeats these widgets somewhere other than the page's own footer (a
-   * mobile sheet, for example) rather than rendering the real page footer a
-   * second time.
-   */
-  inSheet?: boolean;
-}
-
-/**
- * Storefront footer.
- *
- * Fork of the engine `Footer` -- same markup and data, except the columns layout:
- * the store's contacts get their own "Contact us" column (one row per channel)
- * instead of a lone phone / email row under the description, and the "Important
- * links" column hides when the footer menu is empty. Upgrade notes: `FORKS.md`.
- *
- * Two layouts, chosen by the `footer_layout` theme setting:
- *  - **columns** (default): logo / description / social / trust badges, the
- *    footer menu ("important links"), and app-store buttons, side by side.
- *  - **centered**: the same pieces stacked as one centered column, with the
- *    footer menu laid out as an inline, pipe-separated row.
- *
- * Styling for the handful of pieces rendered by web components this owns no
- * markup for (`<salla-social>`'s `.social-link` icons, `<salla-menu>`'s
- * `.s-menu-footer-item` rows, `<salla-payments>`'s `.s-payments-list-item`
- * icons) is the consuming theme's own responsibility, the same way
- * `inSheet`'s own presentation is -- this component owns structure and data,
- * not every pixel.
- */
-export function Footer({ inSheet = false }: FooterProps = {}) {
-  const { store, theme } = useTwilight();
-  const { t } = useTranslation();
-  const year = new Date().getFullYear();
-  const isCentered = theme.settings?.footer_layout === 'centered';
-  const isDark = !!theme.settings?.footer_is_dark;
-
-  const Root = inSheet ? 'div' : 'footer';
-
-  return (
-    <Root
-      className={`store-footer store-footer--${isCentered ? 'centered' : 'columns'}${
-        inSheet ? ' store-footer--sheet' : ''
-      } relative mt-8 sm:mt-16 ${isDark ? 'bg-[#0E0F0F] text-white' : 'bg-[#F4F7F2] text-gray-600'}`}
-      suppressHydrationWarning
-    >
-      {!inSheet && <HookSlot name="footer:start" />}
-
-      <div
-        aria-label="footer"
-        className={`store-footer__inner border-b py-8 lg:py-16 ${
-          isDark ? 'bg-[#1D1F1F] border-dashed border-white/10' : 'bg-transparent border-gray-200'
-        }`}
-      >
-        {isCentered ? (
-          <FooterCenteredBody inSheet={inSheet} isDark={isDark} />
-        ) : (
-          <FooterColumnsBody inSheet={inSheet} isDark={isDark} />
+              {/* Custom Message Input */}
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={waMessage}
+                  onChange={(e) => setWaMessage(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleSendWhatsApp()}
+                  placeholder={isAr ? 'اكتبي رسالتكِ هنا...' : 'Write your message...'}
+                  className="flex-1 bg-white border border-[#B7ADA1] px-3 py-2.5 text-xs text-[#0E0E10] focus:outline-none focus:border-[#0E0E10]"
+                />
+                <button
+                  type="button"
+                  onClick={() => handleSendWhatsApp()}
+                  className="bg-[#0E0E10] hover:bg-[#87ADA1] text-[#F2F1EE] hover:text-[#0E0E10] px-4 py-2.5 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors"
+                >
+                  {isAr ? 'إرسال' : 'Send'}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
+
+        {/* Floating Toggle Trigger */}
+        <button
+          type="button"
+          onClick={() => setWaOpen(!waOpen)}
+          aria-label="WhatsApp Concierge"
+          className="bg-[#0E0E10] hover:bg-[#87ADA1] text-[#F2F1EE] hover:text-[#0E0E10] border border-[#87ADA1]/70 px-5 py-3.5 shadow-2xl flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-medium transition-all"
+        >
+          <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+          </svg>
+          <span>{isAr ? 'خدمة العملاء' : 'Concierge'}</span>
+        </button>
       </div>
-
-      <div className="store-footer__bottom container md:flex items-center justify-between gap-4 py-4 lg:py-7 text-center">
-        <span className={`text-sm copyright-text ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
-          <HookSlot
-            name="copyright"
-            context={{ storeName: store.name }}
-            fallback={
-              <>
-                {t('blocks.footer.copyright', 'All rights reserved')}{' '}
-                <Link to="/" className="transition-opacity hover:opacity-75 hover:text-primary">
-                  {store.name}
-                </Link>{' '}
-                © {year}
-                <MadeWithSalla className="ms-2" />
-              </>
-            }
-          />
-        </span>
-
-        <SallaPayments />
-      </div>
-
-      {!inSheet && <HookSlot name="footer:end" />}
-    </Root>
+    </>
   );
 }
