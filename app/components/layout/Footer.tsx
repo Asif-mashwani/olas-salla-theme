@@ -10,6 +10,9 @@ export function Footer() {
   const [waOpen, setWaOpen] = useState(false);
   const [waMessage, setWaMessage] = useState('');
 
+  const brandName =
+    store?.name && store.name !== 'ثيم رائد' ? store.name : 'OLAS';
+
   const handleSendWhatsApp = (customText?: string) => {
     const text =
       customText ||
@@ -17,12 +20,16 @@ export function Footer() {
       (isAr
         ? 'مرحباً أولاس، أود الاستفسار عن المجموعة المتوفرة.'
         : 'Hello OLAS, I would like to inquire about your collection.');
-    window.open(`https://wa.me/966505561691?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    window.open(
+      `https://wa.me/966505561691?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
     <>
-      <footer className="bg-[#0E0E10] text-[#F2F1EE] border-t border-[#87ADA1]/30 mt-20">
+      <footer className="bg-[#0E0E10] text-[#F2F1EE] border-t border-[#87ADA1]/30 mt-0">
         {/* Top Brand Values Strip */}
         <div className="border-b border-[#28282E]">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-start">
@@ -62,15 +69,15 @@ export function Footer() {
         </div>
 
         {/* Main Footer Columns */}
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#28282E]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12 border-b border-[#28282E]">
             {/* Brand Identity Column */}
             <div className="lg:col-span-5 space-y-5">
               <a href="/" className="inline-flex items-center gap-3 text-[#F2F1EE] hover:text-[#F2F1EE]">
                 {store?.logo ? (
                   <img
                     src={store.logo}
-                    alt={store?.name || 'OLAS'}
+                    alt={brandName}
                     className="h-11 w-auto object-contain brightness-0 invert"
                   />
                 ) : (
@@ -167,7 +174,7 @@ export function Footer() {
           {/* Bottom Copyright & Saudi Payment Badges */}
           <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-[#B7ADA1]">
             <p>
-              © {new Date().getFullYear()} {store?.name || 'OLAS'}.{' '}
+              © {new Date().getFullYear()} {brandName}.{' '}
               {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 text-[10px] uppercase tracking-[0.2em]">
@@ -184,7 +191,7 @@ export function Footer() {
       {/* Interactive Brand-Colored WhatsApp Concierge Widget */}
       <div className="fixed bottom-5 end-5 z-50 flex flex-col items-end gap-3">
         {waOpen && (
-          <div className="w-80 sm:w-96 bg-[#F2F1EE] text-[#0E0E10] border border-[#0E0E10]/20 shadow-2xl overflow-hidden animate-fadeIn">
+          <div className="w-80 sm:w-96 bg-[#F2F1EE] text-[#0E0E10] border border-[#0E0E10]/20 shadow-2xl overflow-hidden">
             {/* Widget Header */}
             <div className="bg-[#0E0E10] text-[#F2F1EE] px-5 py-4 flex items-center justify-between border-b border-[#87ADA1]/40">
               <div>

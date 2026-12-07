@@ -477,6 +477,256 @@
     }
   ],
   "components": [
+
+    {
+  "name": "OLAS Editorial Lookbook & Review",
+  "path": "home.olas-lookbook",
+  "icon": "sicon-image-carousel",
+  "fields": [
+    {
+      "id": "banner_image",
+      "label": "صورة البانر التحريري",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "title_ar",
+      "label": "العنوان الرئيسي (عربي)",
+      "type": "string",
+      "value": "من الاستوديو إلى إيقاع يومكِ."
+    },
+    {
+      "id": "title_en",
+      "label": "Headline (EN)",
+      "type": "string",
+      "value": "From Studio Stillness to Everyday Rhythm."
+    },
+    {
+      "id": "quote_ar",
+      "label": "رأي العميلة (عربي)",
+      "type": "string",
+      "format": "textarea",
+      "value": "«ملمس القماش وقصّة التصميم استثنائية بكل معنى الكلمة — نعومة فائقة وثبات مثالي طوال اليوم.»"
+    },
+    {
+      "id": "quote_en",
+      "label": "Client Quote (EN)",
+      "type": "string",
+      "format": "textarea",
+      "value": "“The fabric weight and tailored drape feel truly elevated — effortless support from morning studio sessions to evening.”"
+    }
+  ]
+},
+{
+  "name": "OLAS Instagram Community (@olas.sa)",
+  "path": "home.olas-instagram",
+  "icon": "sicon-instagram",
+  "fields": [
+    {
+      "id": "handle",
+      "label": "حساب إنستغرام",
+      "type": "string",
+      "value": "@olas.sa"
+    },
+    {
+      "id": "instagram_url",
+      "label": "رابط إنستغرام",
+      "type": "string",
+      "value": "https://instagram.com/olas.sa"
+    },
+    {
+      "id": "title_ar",
+      "label": "عنوان القسم (عربي)",
+      "type": "string",
+      "value": "تابعي الحركة."
+    },
+    {
+      "id": "title_en",
+      "label": "Section Title (EN)",
+      "type": "string",
+      "value": "Follow the movement."
+    },
+    {
+      "id": "post1_image",
+      "label": "صورة المنشور 1",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "post2_image",
+      "label": "صورة المنشور 2",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "post3_image",
+      "label": "صورة المنشور 3",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "post4_image",
+      "label": "صورة المنشور 4",
+      "type": "string",
+      "format": "image"
+    }
+  ]
+},
+
+    {
+  "name": "OLAS Curated Collection",
+  "path": "home.olas-collection",
+  "icon": "sicon-shopping-bag",
+  "fields": [
+    {
+      "id": "title_ar",
+      "label": "عنوان القسم (عربي)",
+      "type": "string",
+      "value": "قطع أساسية لحركة بلا قيود"
+    },
+    {
+      "id": "title_en",
+      "label": "Section Title (EN)",
+      "type": "string",
+      "value": "Essentials for Effortless Motion"
+    },
+    {
+      "id": "card1_image",
+      "label": "صورة المنتج الأول",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "card1_title_ar",
+      "label": "اسم المنتج الأول (عربي)",
+      "type": "string",
+      "value": "طقم الحركة الانسيابي"
+    },
+    {
+      "id": "card1_title_en",
+      "label": "Product 1 Title (EN)",
+      "type": "string",
+      "value": "Aura Sculpt Set"
+    },
+    {
+      "id": "card1_price",
+      "label": "سعر المنتج الأول",
+      "type": "string",
+      "value": "420 SAR"
+    },
+    {
+      "id": "card1_url",
+      "label": "رابط المنتج الأول",
+      "type": "string",
+      "value": "/products"
+    },
+    {
+      "id": "card2_image",
+      "label": "صورة المنتج الثاني",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "card2_title_ar",
+      "label": "اسم المنتج الثاني (عربي)",
+      "type": "string",
+      "value": "توب رياضي بقصّة ناعمة"
+    },
+    {
+      "id": "card2_title_en",
+      "label": "Product 2 Title (EN)",
+      "type": "string",
+      "value": "Flow Studio Top"
+    },
+    {
+      "id": "card2_price",
+      "label": "سعر المنتج الثاني",
+      "type": "string",
+      "value": "240 SAR"
+    },
+    {
+      "id": "card2_url",
+      "label": "رابط المنتج الثاني",
+      "type": "string",
+      "value": "/products"
+    },
+    {
+      "id": "card3_image",
+      "label": "صورة المنتج الثالث",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "card3_title_ar",
+      "label": "اسم المنتج الثالث (عربي)",
+      "type": "string",
+      "value": "طقم الاسترخاء اليومي"
+    },
+    {
+      "id": "card3_title_en",
+      "label": "Product 3 Title (EN)",
+      "type": "string",
+      "value": "Sand Lounge Co-ord"
+    },
+    {
+      "id": "card3_price",
+      "label": "سعر المنتج الثالث",
+      "type": "string",
+      "value": "480 SAR"
+    },
+    {
+      "id": "card3_url",
+      "label": "رابط المنتج الثالث",
+      "type": "string",
+      "value": "/products"
+    }
+  ]
+},
+{
+  "name": "OLAS Brand Story",
+  "path": "home.olas-story",
+  "icon": "sicon-newspaper",
+  "fields": [
+    {
+      "id": "story_image",
+      "label": "صورة القصة (3:4)",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "title_ar",
+      "label": "عنوان القصة (عربي)",
+      "type": "string",
+      "value": "وُلدت من هدوء الطبيعة، وصُنعت لحركتكِ."
+    },
+    {
+      "id": "title_en",
+      "label": "Story Title (EN)",
+      "type": "string",
+      "value": "Born from quiet nature, made for your motion."
+    },
+    {
+      "id": "body_ar",
+      "label": "نص القصة (عربي)",
+      "type": "string",
+      "format": "textarea",
+      "value": "مصممة في الرياض وتُنتج بكميات مدروسة، كل قطعة من أولاس تُقص من أقمشة ناعمة عالية الجودة بألوان مستوحاة من الصفاء الطبيعي: البيج الدافئ، السماوي الهادئ، والأسود العميق."
+    },
+    {
+      "id": "body_en",
+      "label": "Story Body (EN)",
+      "type": "string",
+      "format": "textarea",
+      "value": "Designed in Riyadh and produced in considered small runs, every OLAS piece is cut from breathable, sculpting weaves in a palette drawn from serene landscapes: warm alabaster, sky-slate, and deep onyx."
+    },
+    {
+      "id": "cta_url",
+      "label": "رابط صفحة من نحن",
+      "type": "string",
+      "value": "/pages/about-us"
+    }
+  ]
+},
 {
   "name": "OLAS Editorial Hero",
   "path": "home.olas-hero",

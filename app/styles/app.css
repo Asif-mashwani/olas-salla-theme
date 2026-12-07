@@ -89,3 +89,42 @@ body.modal-is-open {
   @apply bg-white;
   overflow-x: clip;
 }
+
+
+/* Eliminate Salla default .s-block vertical gaps between homepage sections */
+.s-block,
+main > section,
+main > div > section {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Remove extra gap between the last homepage section and the dark footer */
+footer {
+  margin-top: 0 !important;
+}
+
+
+/* OLAS Luxury Header & Drawer Brand Overrides */
+.site-header,
+.site-header__bar {
+  background-color: #F2F1EE !important;
+  color: #0E0E10 !important;
+}
+
+.site-header__mainmenu a,
+.site-header__actions .header-action {
+  color: #0E0E10 !important;
+}
+
+.site-header__mainmenu a:hover,
+.site-header__actions .header-action:hover {
+  color: #87ADA1 !important;
+}
+
+/* Style Salla's slide-over mobile drawer in OLAS Beige & Black */
+.s-nav-drawer,
+[class*="header-nav"] {
+  background-color: #F2F1EE !important;
+  color: #0E0E10 !important;
+}

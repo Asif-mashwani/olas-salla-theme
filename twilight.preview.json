@@ -1,9 +1,32 @@
 {
   "enabled": true,
-  "settings": {},
+  "settings": {
+    "product_card_layout": "vertical",
+    "product_card_img_ratio": "auto",
+    "header_layout": "lite",
+    "enable_more_menu": true,
+    "header_show_store_info": false,
+    "header_store_info_home_only": true,
+    "header_is_sticky": false,
+    "topnav_is_dark": true,
+    "important_links": true,
+    "squar_photo_bg_image_size": "contain",
+    "vertical_fixed_products": false,
+    "is_more_button_enabled": false,
+    "footer_is_dark": true,
+    "product_show_breadcrumbs": true,
+    "product_index_show_breadcrumbs": true,
+    "enable_add_product_toast": true,
+    "notify_when_available_in_card": true,
+    "sticky_add_to_cart": true,
+    "product_options_collapsible": true,
+    "show_tags": true,
+    "slider_background_size": "contain",
+    "imageZoom": false
+  },
   "layout": [
     {
-      "id": "b-7190c09d6ef8",
+      "id": "b-0bbd77aa416b",
       "path": "olas-hero",
       "fields": {
         "badge_ar": "إصدار محدود",
@@ -15,6 +38,66 @@
         "primary_cta_url": "/products",
         "hero_image": "",
         "secondary_image": ""
+      }
+    },
+    {
+      "id": "b-008391fc7033",
+      "path": "olas-collection",
+      "fields": {
+        "title_ar": "قطع أساسية لحركة بلا قيود",
+        "title_en": "Essentials for Effortless Motion",
+        "card1_title_ar": "طقم الحركة الانسيابي",
+        "card1_title_en": "Aura Sculpt Set",
+        "card1_price": "420 SAR",
+        "card1_url": "/products",
+        "card2_title_ar": "توب رياضي بقصّة ناعمة",
+        "card2_title_en": "Flow Studio Top",
+        "card2_price": "240 SAR",
+        "card2_url": "/products",
+        "card3_title_ar": "طقم الاسترخاء اليومي",
+        "card3_title_en": "Sand Lounge Co-ord",
+        "card3_price": "480 SAR",
+        "card3_url": "/products",
+        "card1_image": "",
+        "card2_image": "",
+        "card3_image": ""
+      }
+    },
+    {
+      "id": "b-259c09345e9b",
+      "path": "olas-story",
+      "fields": {
+        "title_ar": "وُلدت من هدوء الطبيعة، وصُنعت لحركتكِ.",
+        "title_en": "Born from quiet nature, made for your motion.",
+        "body_ar": "مصممة في الرياض وتُنتج بكميات مدروسة، كل قطعة من أولاس تُقص من أقمشة ناعمة عالية الجودة بألوان مستوحاة من الصفاء الطبيعي: البيج الدافئ، السماوي الهادئ، والأسود العميق.",
+        "body_en": "Designed in Riyadh and produced in considered small runs, every OLAS piece is cut from breathable, sculpting weaves in a palette drawn from serene landscapes: warm alabaster, sky-slate, and deep onyx.",
+        "cta_url": "/pages/about-us",
+        "story_image": ""
+      }
+    },
+    {
+      "id": "b-948ad52d137e",
+      "path": "olas-lookbook",
+      "fields": {
+        "title_ar": "من الاستوديو إلى إيقاع يومكِ.",
+        "title_en": "From Studio Stillness to Everyday Rhythm.",
+        "quote_ar": "«ملمس القماش وقصّة التصميم استثنائية بكل معنى الكلمة — نعومة فائقة وثبات مثالي طوال اليوم.»",
+        "quote_en": "“The fabric weight and tailored drape feel truly elevated — effortless support from morning studio sessions to evening.”",
+        "banner_image": ""
+      }
+    },
+    {
+      "id": "b-547849aec313",
+      "path": "olas-instagram",
+      "fields": {
+        "handle": "@olas.sa",
+        "instagram_url": "https://instagram.com/olas.sa",
+        "title_ar": "تابعي الحركة.",
+        "title_en": "Follow the movement.",
+        "post1_image": "",
+        "post2_image": "",
+        "post3_image": "",
+        "post4_image": ""
       }
     }
   ]

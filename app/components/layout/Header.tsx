@@ -28,11 +28,11 @@ function SearchButton({ label }: { label: string }) {
   return (
     <button
       type="button"
-      className="header-action site-header__search text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
+      className="header-action site-header__search inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
       aria-label={label}
       onClick={openSearch}
     >
-      <SearchIcon aria-hidden="true" />
+      <SearchIcon className="w-5 h-5" aria-hidden="true" />
     </button>
   );
 }
@@ -42,13 +42,13 @@ function ScopeButton({ label }: { label: string }) {
     <button
       type="button"
       data-testid="store-header-scope-btn"
-      className="header-action site-header__scope text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
+      className="header-action site-header__scope hidden sm:inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
       aria-label={label}
       aria-haspopup="dialog"
       title={label}
       onClick={openScopes}
     >
-      <MapPinIcon aria-hidden="true" />
+      <MapPinIcon className="w-5 h-5" aria-hidden="true" />
     </button>
   );
 }
@@ -59,18 +59,18 @@ function HeaderIntro({ isHomePage }: { isHomePage: boolean }) {
   const hasSocial = hasSocialLinks(store?.social);
 
   return (
-    <div className="site-header__intro bg-[#F2F1EE] text-[#0E0E10] border-b border-[#B7ADA1]/30">
-      <div className="container site-header__intro-inner">
-        <Title className="site-header__intro-title font-serif tracking-wider text-[#0E0E10]">
-          {store?.name}
+    <div className="site-header__intro bg-[#F2F1EE] text-[#0E0E10] border-b border-[#B7ADA1]/40 py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 site-header__intro-inner text-center space-y-2">
+        <Title className="site-header__intro-title font-serif text-xl sm:text-2xl tracking-[0.2em] text-[#0E0E10]">
+          {store?.name || 'OLAS'}
         </Title>
         {store?.description && (
           <div
-            className="site-header__intro-text text-[#28282E]/80"
+            className="site-header__intro-text text-xs sm:text-sm text-[#28282E]/80 max-w-2xl mx-auto font-light"
             dangerouslySetInnerHTML={{ __html: store.description }}
           />
         )}
-        <div className={`site-header__social-slot${hasSocial ? ' has-links' : ''}`}>
+        <div className={`site-header__social-slot pt-2${hasSocial ? ' has-links' : ''}`}>
           <SallaSocial className="site-header__social" />
         </div>
       </div>
@@ -124,7 +124,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     }
 
     if (!isDefaultLayout) {
-      const onScroll = () => setScrolled(window.scrollY > 4);
+      const onScroll = () => setScrolled(window.scrollY > 8);
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
       return () => window.removeEventListener('scroll', onScroll);
@@ -152,25 +152,42 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
       <div className="site-header__safe-area bg-[#87ADA1]" aria-hidden="true" />
       <HookSlot name="header:start" />
 
-      {/* OLAS Sky-Slate Brand Announcement Strip */}
-      <div className="bg-[#87ADA1] text-[#0E0E10] text-[11px] uppercase tracking-[0.22em] py-2 px-4 text-center font-medium">
-        {isAr
-          ? 'أولاس — انسيابية الطبيعة · شحن سريع لجميع مناطق المملكة'
-          : 'OLAS — Move Like Nature · Fast Delivery Across Saudi Arabia'}
+      {/* OLAS Sky-Slate (#87ADA1) Editorial Announcement Strip */}
+      <div className="bg-[#87ADA1] text-[#0E0E10] text-[10px] sm:text-[11px] uppercase tracking-[0.22em] py-2 px-4 font-medium border-b border-[#0E0E10]/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-center sm:justify-between">
+          <span className="hidden md:inline text-[#0E0E10]/80">
+            {isAr ? 'الرياض · المملكة العربية السعودية' : 'Riyadh · Saudi Arabia'}
+          </span>
+          <span className="text-center">
+            {isAr
+              ? 'أولاس — انسيابية الطبيعة · شحن سريع لجميع مناطق المملكة'
+              : 'OLAS — Move Like Nature · Express Delivery Across Saudi Arabia'}
+          </span>
+          <a
+            href="https://instagram.com/olas.sa"
+            target="_blank"
+            rel="noreferrer"
+            dir="ltr"
+            className="hidden md:inline text-[#0E0E10] hover:opacity-75 font-semibold"
+          >
+            @olas.sa
+          </a>
+        </div>
       </div>
 
       <div className="site-header__ad">
         <PageAdvertisements />
       </div>
 
-      <div className="site-header__bullet lg:hidden">
+      <div className="site-header__bullet lg:hidden bg-[#EAE6DF] text-[#0E0E10] text-xs">
         <salla-bullet-delivery-tag data-testid="store-header-bullet-delivery-mobile" />
       </div>
+
       {isDefaultLayout ? (
         <HeaderTopnav />
       ) : (
-        <div className="site-header__bullet site-header__bullet--desktop hidden lg:block">
-          <div className="container">
+        <div className="site-header__bullet site-header__bullet--desktop hidden lg:block bg-[#EAE6DF]/60 text-[#0E0E10]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
             <salla-bullet-delivery-tag data-testid="store-header-bullet-delivery-desktop" />
           </div>
         </div>
@@ -180,75 +197,114 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         <div ref={stickySentinelRef} className="site-header__sticky-sentinel" aria-hidden="true" />
       )}
 
+      {/* Main Sticky Luxury Header Bar */}
       <div className="site-header__bar-outer">
         <div
-          className={`site-header__bar bg-[#F2F1EE]/95 backdrop-blur-md border-b border-[#B7ADA1]/40 transition-shadow${
-            scrolled ? ' is-scrolled shadow-sm' : ''
+          className={`site-header__bar bg-[#F2F1EE]/95 backdrop-blur-md border-b transition-all duration-300${
+            scrolled
+              ? ' is-scrolled border-[#B7ADA1]/60 shadow-[0_6px_28px_rgba(14,14,16,0.06)]'
+              : ' border-[#B7ADA1]/35'
           }`}
         >
-          <div className="container site-header__bar-inner">
-            <div className="site-header__nav-toggle">
-              {navHasContent && (
-                <button
-                  type="button"
-                  className="header-action text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 lg:h-24 flex items-center justify-between gap-3 site-header__bar-inner">
+            
+            {/* Left / Start Zone: Mobile Menu Trigger + Desktop Menu */}
+            <div className="flex items-center gap-4 lg:gap-6 flex-1 min-w-0">
+              <div className="site-header__nav-toggle flex items-center">
+                {navHasContent && (
+                  <button
+                    type="button"
+                    className="header-action inline-flex items-center justify-center w-10 h-10 -ms-2 text-[#0E0E10] hover:text-[#87ADA1] transition-colors focus:outline-none"
+                    aria-label={t('blocks.header.main_menu', 'Menu')}
+                    aria-expanded={navOpen}
+                    onClick={() => setNavOpen(true)}
+                  >
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="1.5"
+                        d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h10.5"
+                      />
+                    </svg>
+                  </button>
+                )}
+              </div>
+
+              {isDefaultLayout && (
+                <nav
+                  className="site-header__mainmenu hidden lg:flex items-center text-xs uppercase tracking-[0.2em] font-medium text-[#0E0E10]"
                   aria-label={t('blocks.header.main_menu', 'Menu')}
-                  aria-expanded={navOpen}
-                  onClick={() => setNavOpen(true)}
                 >
-                  <span className="site-header__burger" aria-hidden="true">
-                    <span className="bg-[#0E0E10]" />
-                    <span className="bg-[#0E0E10]" />
-                    <span className="bg-[#0E0E10]" />
-                  </span>
-                </button>
+                  <HeaderMainMenu />
+                </nav>
               )}
             </div>
 
-            <a className="site-header__brand text-[#0E0E10] hover:text-[#0E0E10]" href={store?.url || '/'}>
-              {store?.logo ? (
-                <Image src={store.logo} alt={store?.name || 'OLAS'} priority width={140} height={48} />
-              ) : (
-                <span className="font-serif text-2xl sm:text-3xl tracking-[0.28em] font-normal text-[#0E0E10]">
-                  OLAS
-                </span>
-              )}
-              <BrandName className="sr-only">{store?.name || 'OLAS'}</BrandName>
-            </a>
-
-            {isDefaultLayout && (
-              <nav
-                className="site-header__mainmenu text-[#0E0E10]"
-                aria-label={t('blocks.header.main_menu', 'Menu')}
+            {/* Center Zone: Signature OLAS Wave Crest + Wordmark / Store Logo */}
+            <div className="flex-shrink-0 text-center">
+              <a
+                className="site-header__brand group inline-flex flex-col items-center justify-center text-[#0E0E10] hover:text-[#0E0E10]"
+                href={store?.url || '/'}
               >
-                <HeaderMainMenu />
-              </nav>
-            )}
+                {store?.logo ? (
+                  <Image
+                    src={store.logo}
+                    alt={store?.name || 'OLAS'}
+                    priority
+                    width={140}
+                    height={48}
+                    className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-1">
+                    <svg
+                      className="w-6 h-6 sm:w-7 sm:h-7 text-[#0E0E10] group-hover:text-[#87ADA1] transition-colors"
+                      viewBox="0 0 40 40"
+                      fill="none"
+                    >
+                      <path
+                        d="M20 5C11.716 5 5 11.716 5 20c0 5.65 3.124 10.57 7.742 13.125 2.45-2.1 5.62-3.125 9.258-2.125 3.638 1 6.808-.025 9.258-2.125C33.49 26.47 35 23.41 35 20c0-8.284-6.716-15-15-15Z"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="font-serif text-xl sm:text-2xl tracking-[0.34em] font-normal leading-none ps-[0.34em] text-[#0E0E10]">
+                      OLAS
+                    </span>
+                  </div>
+                )}
+                <BrandName className="sr-only">{store?.name || 'OLAS'}</BrandName>
+              </a>
+            </div>
 
-            <div className="site-header__actions flex items-center gap-2 sm:gap-3 text-[#0E0E10]">
+            {/* Right / End Zone: Language Switcher + Account + Branches + Bag + Search */}
+            <div className="site-header__actions flex items-center justify-end gap-1 sm:gap-2.5 lg:gap-3 flex-1 text-[#0E0E10]">
               {/* Bilingual AR / EN Switcher */}
               <button
                 type="button"
                 onClick={openLocalization}
                 aria-label="Switch Language"
-                className="header-action px-2 text-[11px] uppercase tracking-[0.18em] font-medium text-[#0E0E10] hover:text-[#87ADA1] transition-colors"
+                className="header-action inline-flex items-center px-2 sm:px-2.5 py-1.5 border border-[#B7ADA1]/50 hover:border-[#0E0E10] bg-[#EAE6DF]/50 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] font-medium text-[#0E0E10] transition-colors"
               >
-                <span className={isAr ? 'font-bold underline underline-offset-4' : 'text-[#7A736D]'}>
-                  AR
-                </span>
-                <span className="mx-1 text-[#B7ADA1]">/</span>
-                <span className={!isAr ? 'font-bold underline underline-offset-4' : 'text-[#7A736D]'}>
-                  EN
-                </span>
+                <span className={isAr ? 'font-bold text-[#0E0E10]' : 'text-[#7A736D]'}>AR</span>
+                <span className="mx-1 text-[#B7ADA1]">|</span>
+                <span className={!isAr ? 'font-bold text-[#0E0E10]' : 'text-[#7A736D]'}>EN</span>
               </button>
 
-              <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action" />
+              <div className="hidden sm:inline-flex items-center">
+                <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action text-[#0E0E10] hover:text-[#87ADA1]" />
+              </div>
+
               {store?.scope && (
                 <ScopeButton label={store.scope.name || t('blocks.header.branches', 'Branches')} />
               )}
-              <SallaCartSummary className="header-action">
-                <ShoppingBagIcon slot="icon" aria-hidden="true" />
+
+              <SallaCartSummary className="header-action text-[#0E0E10] hover:text-[#87ADA1]">
+                <ShoppingBagIcon slot="icon" className="w-5 h-5" aria-hidden="true" />
               </SallaCartSummary>
+
               <SearchButton label={searchLabel} />
             </div>
           </div>
@@ -257,6 +313,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
 
       {showIntro && <HeaderIntro isHomePage={isHomePage} />}
 
+      {/* Native Salla Slide-Over Navigation Drawer */}
       <HeaderNav open={navOpen} onClose={() => setNavOpen(false)} />
 
       <SallaSearch suppressHydrationWarning />

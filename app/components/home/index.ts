@@ -1,4 +1,10 @@
 export { OlasHero } from './OlasHero';
+export { OlasCollection } from './OlasCollection';
+export { OlasStory } from './OlasStory';
+export { OlasLookbook } from './OlasLookbook';
+export { OlasInstagram } from './OlasInstagram';
+
+
 export { Brands } from './Brands';
 export { CustomTestimonials } from './CustomTestimonials';
 export { EnhancedSlider } from './EnhancedSlider';
