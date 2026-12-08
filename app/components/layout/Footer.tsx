@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTwilight } from '@salla.sa/twilight-theme-engine';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
-
+import { OlasSizeGuideModal } from '../common/OlasSizeGuideModal';
 export function Footer() {
   const { store } = useTwilight();
   const { locale } = useTranslation();
@@ -133,7 +133,15 @@ export function Footer() {
               </h4>
               <ul className="space-y-3 text-xs text-[#F2F1EE]/80 font-light">
                 <li><a href="/pages/shipping-returns" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'الشحن والاستبدال' : 'Shipping & Returns'}</a></li>
-                <li><a href="/pages/size-guide" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'دليل المقاسات' : 'Size Guide'}</a></li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new Event('olas:size-guide'))}
+                    className="text-[#F2F1EE]/80 hover:text-[#87ADA1] font-light text-xs"
+                  >
+                    {isAr ? 'دليل المقاسات' : 'Size Guide'}
+                  </button>
+                </li>
                 <li><a href="/pages/privacy-policy" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</a></li>
                 <li><a href="/pages/contact" className="text-[#F2F1EE]/80 hover:text-[#87ADA1]">{isAr ? 'اتصلي بنا' : 'Contact Us'}</a></li>
               </ul>
@@ -279,6 +287,9 @@ export function Footer() {
           <span>{isAr ? 'خدمة العملاء' : 'Concierge'}</span>
         </button>
       </div>
+
+      {/* Global Interactive Size Guide Modal */}
+      <OlasSizeGuideModal />
     </>
   );
 }

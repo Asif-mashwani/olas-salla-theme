@@ -479,6 +479,111 @@
   "components": [
 
     {
+  "name": "OLAS VIP Drop & Newsletter Signup",
+  "path": "home.olas-newsletter",
+  "icon": "sicon-mail",
+  "fields": [
+    {
+      "id": "title_ar",
+      "label": "العنوان الرئيسي (عربي)",
+      "type": "string",
+      "value": "كوني أول من يصل إلى الإصدارات المحدودة."
+    },
+    {
+      "id": "title_en",
+      "label": "Headline (EN)",
+      "type": "string",
+      "value": "First Access to Limited Studio Drops."
+    }
+  ]
+},
+
+
+    {
+  "name": "OLAS Client Concierge & Contact",
+  "path": "home.olas-contact",
+  "icon": "sicon-mail",
+  "fields": [
+    {
+      "id": "eyebrow_ar",
+      "label": "العنوان الفرعي (عربي)",
+      "type": "string",
+      "value": "خدمة العملاء · الرياض"
+    },
+    {
+      "id": "eyebrow_en",
+      "label": "Eyebrow Label (EN)",
+      "type": "string",
+      "value": "Client Concierge · Riyadh"
+    },
+    {
+      "id": "title_ar",
+      "label": "العنوان الرئيسي (عربي)",
+      "type": "string",
+      "value": "نحن هنا لخدمتكِ."
+    },
+    {
+      "id": "title_en",
+      "label": "Main Title (EN)",
+      "type": "string",
+      "value": "We Are Here to Assist You."
+    },
+    {
+      "id": "subtitle_ar",
+      "label": "الوصف (عربي)",
+      "type": "string",
+      "format": "textarea",
+      "value": "للاستفسار عن المقاسات، الطلبات، أو التوصيل داخل المملكة العربية السعودية، تواصلي معنا مباشرة وسنرد عليكِ في أقرب وقت."
+    },
+    {
+      "id": "subtitle_en",
+      "label": "Subtitle (EN)",
+      "type": "string",
+      "format": "textarea",
+      "value": "For personalized sizing advice, order tracking, or styling inquiries across Saudi Arabia, reach out to our team."
+    },
+    {
+      "id": "whatsapp_number",
+      "label": "رقم الواتساب (بدون +)",
+      "type": "string",
+      "value": "966505561691"
+    },
+    {
+      "id": "email",
+      "label": "البريد الإلكتروني",
+      "type": "string",
+      "value": "hello@olas.sa"
+    }
+  ]
+},
+
+    {
+  "name": "OLAS Live Store Products (Auto-Sync)",
+  "path": "home.olas-live-products",
+  "icon": "sicon-shopping-bag",
+  "fields": [
+    {
+      "id": "title_ar",
+      "label": "عنوان القسم (عربي)",
+      "type": "string",
+      "value": "أحدث إصدارات أولاس"
+    },
+    {
+      "id": "title_en",
+      "label": "Section Title (EN)",
+      "type": "string",
+      "value": "Latest OLAS Releases"
+    },
+    {
+      "id": "limit",
+      "label": "عدد المنتجات المعروضة",
+      "type": "string",
+      "value": "6"
+    }
+  ]
+},
+
+    {
   "name": "OLAS Editorial Lookbook & Review",
   "path": "home.olas-lookbook",
   "icon": "sicon-image-carousel",

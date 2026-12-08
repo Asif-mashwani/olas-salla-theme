@@ -3,6 +3,10 @@ export { OlasCollection } from './OlasCollection';
 export { OlasStory } from './OlasStory';
 export { OlasLookbook } from './OlasLookbook';
 export { OlasInstagram } from './OlasInstagram';
+export { OlasLiveProducts } from './OlasLiveProducts';
+export { OlasContactBlock } from './OlasContactBlock';
+export { OlasSizeGuideModal } from './OlasSizeGuideModal';
+export { OlasNewsletter } from './OlasNewsletter';
 
 
 export { Brands } from './Brands';

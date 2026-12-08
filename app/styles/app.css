@@ -128,3 +128,63 @@ footer {
   background-color: #F2F1EE !important;
   color: #0E0E10 !important;
 }
+
+
+/* =========================================================
+   OLAS SINGLE PRODUCT PAGE, CART & CHECKOUT BRAND STYLING
+   ========================================================= */
+
+/* Single Product & Catalog Canvas */
+.s-products-list-wrapper,
+.product-single,
+.s-cart-summary-wrapper {
+  background-color: #F2F1EE !important;
+  color: #0E0E10 !important;
+}
+
+/* Primary Add to Cart & Checkout Buttons (Matte Onyx Black -> Sky-Slate Hover) */
+salla-add-product-button button,
+.s-button-primary,
+.btn--primary,
+[class*="checkout-btn"] {
+  background-color: #0E0E10 !important;
+  color: #F2F1EE !important;
+  border: 1px solid #0E0E10 !important;
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  transition: all 0.25s ease !important;
+}
+
+salla-add-product-button button:hover,
+.s-button-primary:hover,
+.btn--primary:hover,
+[class*="checkout-btn"]:hover {
+  background-color: #87ADA1 !important;
+  color: #0E0E10 !important;
+  border-color: #87ADA1 !important;
+}
+
+/* Size & Option Pills on Single Product Page */
+.s-product-options-option label,
+.s-product-options-size-item {
+  background-color: #EAE6DF !important;
+  color: #0E0E10 !important;
+  border: 1px solid #B7ADA1 !important;
+  border-radius: 0 !important;
+}
+
+.s-product-options-option input:checked + label,
+.s-product-options-size-item.is-selected {
+  background-color: #0E0E10 !important;
+  color: #F2F1EE !important;
+  border-color: #0E0E10 !important;
+}
+
+/* Native Salla Cart Badge Count */
+.s-cart-summary-count {
+  background-color: #87ADA1 !important;
+  color: #0E0E10 !important;
+  font-weight: 700 !important;
+}

@@ -99,6 +99,37 @@
         "post3_image": "",
         "post4_image": ""
       }
+    },
+    {
+      "id": "b-97ffe9fee3d8",
+      "path": "olas-live-products",
+      "fields": {
+        "title_ar": "أحدث إصدارات أولاس",
+        "title_en": "Latest OLAS Releases",
+        "limit": "6"
+      }
+    },
+    {
+      "id": "b-941405a660c2",
+      "path": "olas-contact",
+      "fields": {
+        "eyebrow_ar": "خدمة العملاء · الرياض",
+        "eyebrow_en": "Client Concierge · Riyadh",
+        "title_ar": "نحن هنا لخدمتكِ.",
+        "title_en": "We Are Here to Assist You.",
+        "subtitle_ar": "للاستفسار عن المقاسات، الطلبات، أو التوصيل داخل المملكة العربية السعودية، تواصلي معنا مباشرة وسنرد عليكِ في أقرب وقت.",
+        "subtitle_en": "For personalized sizing advice, order tracking, or styling inquiries across Saudi Arabia, reach out to our team.",
+        "whatsapp_number": "966505561691",
+        "email": "hello@olas.sa"
+      }
+    },
+    {
+      "id": "b-433dc739e0e5",
+      "path": "olas-newsletter",
+      "fields": {
+        "title_ar": "كوني أول من يصل إلى الإصدارات المحدودة.",
+        "title_en": "First Access to Limited Studio Drops."
+      }
     }
   ]
 }

@@ -26,6 +26,9 @@ import {
   ProductsSlider,
   SliderProductsWithHeader,
   EnhancedSquareBanners,
+  OlasLiveProducts,
+  OlasContactBlock,
+  OlasNewsletter,
 } from './components/home';
 import { Blog } from './components/home/Blog';
 import {
@@ -66,12 +69,15 @@ registerHomeComponents({
   'latest-products': LatestProducts,
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
+  'olas-live-products': OlasLiveProducts,
   blog: Blog,
   'olas-hero': OlasHero,
   'olas-collection': OlasCollection,
   'olas-story': OlasStory,
   'olas-lookbook': OlasLookbook,
   'olas-instagram': OlasInstagram,
+  'olas-contact': OlasContactBlock,
+  'olas-newsletter': OlasNewsletter,
 });
 
 registerHomeComponentConfig({
