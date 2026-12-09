@@ -2,16 +2,30 @@ import { useState } from 'react';
 import { useTwilight } from '@salla.sa/twilight-theme-engine';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { OlasSizeGuideModal } from '../common/OlasSizeGuideModal';
+
 export function Footer() {
-  const { store } = useTwilight();
+  const { store, theme } = useTwilight();
   const { locale } = useTranslation();
   const isAr = locale === 'ar';
 
   const [waOpen, setWaOpen] = useState(false);
   const [waMessage, setWaMessage] = useState('');
 
+  const themeSettings = theme?.settings as
+    | {
+        footer_logo?: string;
+        header_logo?: string;
+        header_brand_text?: string;
+      }
+    | undefined;
+
+  // Editable logo priority: 1) Custom Footer Logo -> 2) Custom Header Logo -> 3) Store Logo -> 4) OLAS Crest
+  const footerLogo =
+    themeSettings?.footer_logo || themeSettings?.header_logo || store?.logo;
+
   const brandName =
-    store?.name && store.name !== 'ثيم رائد' ? store.name : 'OLAS';
+    themeSettings?.header_brand_text ||
+    (store?.name && store.name !== 'ثيم رائد' ? store.name : 'OLAS');
 
   const handleSendWhatsApp = (customText?: string) => {
     const text =
@@ -74,11 +88,13 @@ export function Footer() {
             {/* Brand Identity Column */}
             <div className="lg:col-span-5 space-y-5">
               <a href="/" className="inline-flex items-center gap-3 text-[#F2F1EE] hover:text-[#F2F1EE]">
-                {store?.logo ? (
+                {footerLogo ? (
                   <img
-                    src={store.logo}
+                    src={footerLogo}
                     alt={brandName}
-                    className="h-11 w-auto object-contain brightness-0 invert"
+                    className={`h-11 w-auto object-contain ${
+                      themeSettings?.footer_logo ? '' : 'brightness-0 invert'
+                    }`}
                   />
                 ) : (
                   <>
@@ -90,7 +106,9 @@ export function Footer() {
                         strokeLinecap="round"
                       />
                     </svg>
-                    <span className="font-serif text-3xl tracking-[0.3em] text-[#F2F1EE]">OLAS</span>
+                    <span className="font-serif text-3xl tracking-[0.3em] text-[#F2F1EE]">
+                      {brandName}
+                    </span>
                   </>
                 )}
               </a>

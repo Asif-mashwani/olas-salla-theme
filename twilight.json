@@ -39,6 +39,15 @@
     }
   ],
   "settings": [
+
+
+
+    {
+  "id": "footer_logo",
+  "label": "شعار الفوتر المخصص (اختياري)",
+  "type": "string",
+  "format": "image"
+},
     {
       "id": "product_card_layout",
       "type": "items",
@@ -477,6 +486,19 @@
     }
   ],
   "components": [
+
+    {
+  "id": "header_logo",
+  "label": "شعار الهيدر المخصص (اختياري)",
+  "type": "string",
+  "format": "image"
+},
+{
+  "id": "header_brand_text",
+  "label": "اسم العلامة في الهيدر (في حال عدم وجود صورة شعار)",
+  "type": "string",
+  "value": "OLAS"
+},
 
     {
   "name": "OLAS Page Hero Banner",

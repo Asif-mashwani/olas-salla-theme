@@ -188,3 +188,8 @@ salla-add-product-button button:hover,
   color: #0E0E10 !important;
   font-weight: 700 !important;
 }
+
+/* Keep OLAS navigation drawer toggle visible on mobile, tablet, and desktop */
+.site-header__nav-toggle {
+  display: inline-flex !important;
+}

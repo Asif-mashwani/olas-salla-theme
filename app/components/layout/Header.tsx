@@ -10,7 +10,6 @@ import { HookSlot } from '@salla.sa/twilight-theme-engine/hooks';
 import { Image } from '@salla.sa/twilight-theme-engine/common';
 import { MapPinIcon, SearchIcon, ShoppingBagIcon } from '../icons';
 import { useAppSafeAreaTop } from '../../hooks/useAppSafeAreaTop';
-import { useNavHasContent } from '../../hooks/useNavHasContent';
 import { HOME_ROUTE_ID, PRODUCT_ROUTE_ID } from '../../lib/routeIds';
 import { HeaderMainMenu } from './HeaderMainMenu';
 import { HeaderNav } from './HeaderNav';
@@ -89,7 +88,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
   const isAr = locale === 'ar';
   const isDefaultLayout = theme?.settings?.header_layout === 'default';
   const stickyEnabled = theme?.settings?.header_is_sticky !== false;
-  const navHasContent = useNavHasContent();
+
   const [navOpenState, setNavOpenState] = useState(false);
   const navOpen = navOpenProp ?? navOpenState;
   const setNavOpen = (open: boolean) => {
@@ -105,13 +104,25 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
     select: (state) => state.matches.some((match) => match.routeId === HOME_ROUTE_ID),
   });
 
-  const introSettings = theme?.settings as
-    | { header_show_store_info?: boolean; header_store_info_home_only?: boolean }
+  const headerSettings = theme?.settings as
+    | {
+        header_show_store_info?: boolean;
+        header_store_info_home_only?: boolean;
+        header_logo?: string;
+        header_brand_text?: string;
+      }
     | undefined;
+
+  // Editable logo priority: 1) Theme Customizer Header Logo -> 2) Salla Store Logo -> 3) OLAS Emblem
+  const activeLogo = headerSettings?.header_logo || store?.logo;
+  const activeBrandText =
+    headerSettings?.header_brand_text ||
+    (store?.name && store.name !== 'ثيم رائد' ? store.name : 'OLAS');
+
   const showIntro =
     !isDefaultLayout &&
-    introSettings?.header_show_store_info === true &&
-    (introSettings?.header_store_info_home_only === false || isHomePage);
+    headerSettings?.header_show_store_info === true &&
+    (headerSettings?.header_store_info_home_only === false || isHomePage);
   const BrandName = isHomePage && !showIntro ? 'h1' : 'span';
 
   const stickySentinelRef = useRef<HTMLDivElement>(null);
@@ -208,32 +219,31 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 lg:h-24 flex items-center justify-between gap-3 site-header__bar-inner">
             
-            {/* Left / Start Zone: Mobile Menu Trigger + Desktop Menu */}
-            <div className="flex items-center gap-4 lg:gap-6 flex-1 min-w-0">
-              <div className="site-header__nav-toggle flex items-center">
-                {navHasContent && (
-                  <button
-                    type="button"
-                    className="header-action inline-flex items-center justify-center w-10 h-10 -ms-2 text-[#0E0E10] hover:text-[#87ADA1] transition-colors focus:outline-none"
-                    aria-label={t('blocks.header.main_menu', 'Menu')}
-                    aria-expanded={navOpen}
-                    onClick={() => setNavOpen(true)}
-                  >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="1.5"
-                        d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h10.5"
-                      />
-                    </svg>
-                  </button>
-                )}
-              </div>
+            {/* Left / Start Zone: Always-Visible Menu Icon + Desktop Links */}
+            <div className="flex items-center gap-3 sm:gap-5 flex-1 min-w-0">
+              <button
+                type="button"
+                className="header-action inline-flex items-center gap-2 px-2 py-2 -ms-2 text-[#0E0E10] hover:text-[#87ADA1] transition-colors focus:outline-none"
+                aria-label={t('blocks.header.main_menu', 'Menu')}
+                aria-expanded={navOpen}
+                onClick={() => setNavOpen(true)}
+              >
+                <svg className="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="1.6"
+                    d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h11.5"
+                  />
+                </svg>
+                <span className="hidden sm:inline text-[11px] uppercase tracking-[0.22em] font-medium">
+                  {isAr ? 'القائمة' : 'Menu'}
+                </span>
+              </button>
 
               {isDefaultLayout && (
                 <nav
-                  className="site-header__mainmenu hidden lg:flex items-center text-xs uppercase tracking-[0.2em] font-medium text-[#0E0E10]"
+                  className="site-header__mainmenu hidden xl:flex items-center text-xs uppercase tracking-[0.2em] font-medium text-[#0E0E10]"
                   aria-label={t('blocks.header.main_menu', 'Menu')}
                 >
                   <HeaderMainMenu />
@@ -241,20 +251,20 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               )}
             </div>
 
-            {/* Center Zone: Signature OLAS Wave Crest + Wordmark / Store Logo */}
+            {/* Center Zone: Editable Logo (Customizer / Store Logo / OLAS Crest) */}
             <div className="flex-shrink-0 text-center">
               <a
                 className="site-header__brand group inline-flex flex-col items-center justify-center text-[#0E0E10] hover:text-[#0E0E10]"
                 href={store?.url || '/'}
               >
-                {store?.logo ? (
+                {activeLogo ? (
                   <Image
-                    src={store.logo}
-                    alt={store?.name || 'OLAS'}
+                    src={activeLogo}
+                    alt={activeBrandText}
                     priority
-                    width={140}
-                    height={48}
-                    className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    width={150}
+                    height={52}
+                    className="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 ) : (
                   <div className="flex flex-col items-center gap-1">
@@ -271,11 +281,11 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
                       />
                     </svg>
                     <span className="font-serif text-xl sm:text-2xl tracking-[0.34em] font-normal leading-none ps-[0.34em] text-[#0E0E10]">
-                      OLAS
+                      {activeBrandText}
                     </span>
                   </div>
                 )}
-                <BrandName className="sr-only">{store?.name || 'OLAS'}</BrandName>
+                <BrandName className="sr-only">{activeBrandText}</BrandName>
               </a>
             </div>
 
@@ -294,7 +304,12 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
               </button>
 
               <div className="hidden sm:inline-flex items-center">
-                <SallaUserMenu avatarOnly showHeader relativeDropdown className="header-action text-[#0E0E10] hover:text-[#87ADA1]" />
+                <SallaUserMenu
+                  avatarOnly
+                  showHeader
+                  relativeDropdown
+                  className="header-action text-[#0E0E10] hover:text-[#87ADA1]"
+                />
               </div>
 
               {store?.scope && (
@@ -313,7 +328,7 @@ export function Header({ navOpen: navOpenProp, onNavOpenChange }: HeaderProps = 
 
       {showIntro && <HeaderIntro isHomePage={isHomePage} />}
 
-      {/* Native Salla Slide-Over Navigation Drawer */}
+      {/* Native Salla Slide-Over Navigation Drawer (Opens on All Devices) */}
       <HeaderNav open={navOpen} onClose={() => setNavOpen(false)} />
 
       <SallaSearch suppressHydrationWarning />
