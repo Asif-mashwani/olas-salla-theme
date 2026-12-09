@@ -29,6 +29,8 @@ import {
   OlasLiveProducts,
   OlasContactBlock,
   OlasNewsletter,
+  OlasFaqPolicy,
+  OlasPageHero,
 } from './components/home';
 import { Blog } from './components/home/Blog';
 import {
@@ -78,6 +80,8 @@ registerHomeComponents({
   'olas-instagram': OlasInstagram,
   'olas-contact': OlasContactBlock,
   'olas-newsletter': OlasNewsletter,
+  'olas-faq-policy': OlasFaqPolicy,
+  'olas-page-hero': OlasPageHero,
 });
 
 registerHomeComponentConfig({

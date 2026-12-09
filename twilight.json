@@ -479,6 +479,51 @@
   "components": [
 
     {
+  "name": "OLAS Page Hero Banner",
+  "path": "home.olas-page-hero",
+  "icon": "sicon-image",
+  "fields": [
+    {
+      "id": "banner_image",
+      "label": "صورة البانر",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "title_ar",
+      "label": "العنوان (عربي)",
+      "type": "string",
+      "value": "فلسفة الحركة الهادئة"
+    },
+    {
+      "id": "title_en",
+      "label": "Title (EN)",
+      "type": "string",
+      "value": "The Philosophy of Quiet Motion"
+    }
+  ]
+},
+{
+  "name": "OLAS FAQ & Store Policies",
+  "path": "home.olas-faq-policy",
+  "icon": "sicon-help",
+  "fields": [
+    {
+      "id": "title_ar",
+      "label": "عنوان الأسئلة الشائعة (عربي)",
+      "type": "string",
+      "value": "كل ما تحتاجين معرفته"
+    },
+    {
+      "id": "title_en",
+      "label": "FAQ Title (EN)",
+      "type": "string",
+      "value": "Everything You Need to Know"
+    }
+  ]
+},
+
+    {
   "name": "OLAS VIP Drop & Newsletter Signup",
   "path": "home.olas-newsletter",
   "icon": "sicon-mail",

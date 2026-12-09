@@ -130,6 +130,23 @@
         "title_ar": "كوني أول من يصل إلى الإصدارات المحدودة.",
         "title_en": "First Access to Limited Studio Drops."
       }
+    },
+    {
+      "id": "b-1780f86f8f48",
+      "path": "olas-faq-policy",
+      "fields": {
+        "title_ar": "كل ما تحتاجين معرفته",
+        "title_en": "Everything You Need to Know"
+      }
+    },
+    {
+      "id": "b-015a82025b4b",
+      "path": "olas-page-hero",
+      "fields": {
+        "title_ar": "فلسفة الحركة الهادئة",
+        "title_en": "The Philosophy of Quiet Motion",
+        "banner_image": ""
+      }
     }
   ]
 }

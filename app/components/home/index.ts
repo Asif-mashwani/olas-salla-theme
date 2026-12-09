@@ -7,6 +7,8 @@ export { OlasLiveProducts } from './OlasLiveProducts';
 export { OlasContactBlock } from './OlasContactBlock';
 export { OlasSizeGuideModal } from './OlasSizeGuideModal';
 export { OlasNewsletter } from './OlasNewsletter';
+export{ OlasFaqPolicy } from './OlasFaqPolicy';
+export { OlasPageHero } from './OlasPageHero';
 
 
 export { Brands } from './Brands';
