@@ -86,7 +86,7 @@ body.modal-is-open {
    doesn't paint one, which read as a grey/transparent flash behind every
    section before its own background loaded. */
 .app-inner {
-  @apply bg-white;
+  background-color: #F2F1EE;
   overflow-x: clip;
 }
 

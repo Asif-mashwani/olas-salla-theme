@@ -483,25 +483,29 @@
       "required": false,
       "value": false,
       "selected": false
+    },
+    {
+      "id": "header_logo",
+      "label": "شعار الهيدر المخصص (اختياري)",
+      "type": "string",
+      "format": "image"
+    },
+    {
+      "id": "header_brand_text",
+      "label": "اسم العلامة في الهيدر (في حال عدم وجود صورة شعار)",
+      "type": "string",
+      "format": "text",
+      "value": "OLAS"
     }
   ],
   "components": [
 
     {
-  "id": "header_logo",
-  "label": "شعار الهيدر المخصص (اختياري)",
-  "type": "string",
-  "format": "image"
-},
-{
-  "id": "header_brand_text",
-  "label": "اسم العلامة في الهيدر (في حال عدم وجود صورة شعار)",
-  "type": "string",
-  "value": "OLAS"
-},
-
-    {
-  "name": "OLAS Page Hero Banner",
+  "key": "2989d4e6-6e91-4bbf-ad2a-cddb52f3fd0b",
+  "title": {
+    "en": "OLAS Page Hero Banner",
+    "ar": "بانر الصفحة التعريفي"
+  },
   "path": "home.olas-page-hero",
   "icon": "sicon-image",
   "fields": [
@@ -526,7 +530,11 @@
   ]
 },
 {
-  "name": "OLAS FAQ & Store Policies",
+  "key": "43ca9b7a-ec0b-4a36-8eaa-7c92f2af8172",
+  "title": {
+    "en": "OLAS FAQ & Store Policies",
+    "ar": "الأسئلة الشائعة وسياسات المتجر"
+  },
   "path": "home.olas-faq-policy",
   "icon": "sicon-help",
   "fields": [
@@ -546,7 +554,11 @@
 },
 
     {
-  "name": "OLAS VIP Drop & Newsletter Signup",
+  "key": "60a43dea-865b-46f1-9367-d5de7f01eeb1",
+  "title": {
+    "en": "OLAS VIP Drop & Newsletter Signup",
+    "ar": "النشرة البريدية والإصدارات الخاصة"
+  },
   "path": "home.olas-newsletter",
   "icon": "sicon-mail",
   "fields": [
@@ -567,7 +579,11 @@
 
 
     {
-  "name": "OLAS Client Concierge & Contact",
+  "key": "924d8016-9d3a-48e8-9765-417017c2f669",
+  "title": {
+    "en": "OLAS Client Concierge & Contact",
+    "ar": "خدمة العملاء والتواصل"
+  },
   "path": "home.olas-contact",
   "icon": "sicon-mail",
   "fields": [
@@ -625,7 +641,11 @@
 },
 
     {
-  "name": "OLAS Live Store Products (Auto-Sync)",
+  "key": "c7553dbe-add5-4ae3-a50d-7600beb7c6ce",
+  "title": {
+    "en": "OLAS Live Store Products (Auto-Sync)",
+    "ar": "منتجات المتجر المباشرة"
+  },
   "path": "home.olas-live-products",
   "icon": "sicon-shopping-bag",
   "fields": [
@@ -651,7 +671,11 @@
 },
 
     {
-  "name": "OLAS Editorial Lookbook & Review",
+  "key": "00f64088-fbed-4720-ba03-aad0aec3b7d8",
+  "title": {
+    "en": "OLAS Editorial Lookbook & Review",
+    "ar": "إطلالات أولاس التحريرية"
+  },
   "path": "home.olas-lookbook",
   "icon": "sicon-image-carousel",
   "fields": [
@@ -690,7 +714,11 @@
   ]
 },
 {
-  "name": "OLAS Instagram Community (@olas.sa)",
+  "key": "f2c34b9e-5518-4f81-9545-6c483b63b0a8",
+  "title": {
+    "en": "OLAS Instagram Community (@olas.sa)",
+    "ar": "مجتمع أولاس على إنستغرام"
+  },
   "path": "home.olas-instagram",
   "icon": "sicon-instagram",
   "fields": [
@@ -746,7 +774,11 @@
 },
 
     {
-  "name": "OLAS Curated Collection",
+  "key": "463500cf-e9b0-4b21-ba98-2aefaa3aec5b",
+  "title": {
+    "en": "OLAS Curated Collection",
+    "ar": "تشكيلة أولاس المختارة"
+  },
   "path": "home.olas-collection",
   "icon": "sicon-shopping-bag",
   "fields": [
@@ -855,7 +887,11 @@
   ]
 },
 {
-  "name": "OLAS Brand Story",
+  "key": "2773d79a-931b-449e-bf7b-2e61ef915fd1",
+  "title": {
+    "en": "OLAS Brand Story",
+    "ar": "قصة أولاس"
+  },
   "path": "home.olas-story",
   "icon": "sicon-newspaper",
   "fields": [
@@ -900,7 +936,11 @@
   ]
 },
 {
-  "name": "OLAS Editorial Hero",
+  "key": "03fc1eef-e12a-4dd7-8d3c-f92f0cac7a3e",
+  "title": {
+    "en": "OLAS Editorial Hero",
+    "ar": "واجهة أولاس الرئيسية"
+  },
   "path": "home.olas-hero",
   "icon": "sicon-image",
   "fields": [
